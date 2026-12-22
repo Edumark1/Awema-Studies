@@ -43,11 +43,20 @@ export default async (req) => {
     payment: "unpaid",    // unpaid | paid | refunded
     termsAccepted: true,
   };
+  // Card charge currency. USD by default. If the Paystack account cannot charge USD, set
+  // CARD_CURRENCY=KES and USD_TO_KES=<rate> in Netlify to charge the equivalent in Kenyan shillings.
+  let charge = { currency: CURRENCY, amountCents: order.amountCents };
+  if (method === "card" && process.env.CARD_CURRENCY === "KES") {
+    const rate = Number(process.env.USD_TO_KES);
+    if (rate >= 50 && rate <= 500) charge = { currency: "KES", amountCents: Math.round(order.amountCents * rate) };
+  }
+  order.chargeCurrency = charge.currency;
+  order.chargeAmountCents = charge.amountCents;
   await saveOrder(order);
 
   // Card orders are announced after payment is verified. Other methods are announced now.
   if (method !== "card") {
     await notify(`New order ${order.id}: ${order.serviceTitle}`, orderEmail(order, "New order received"));
   }
-  return json({ ok: true, orderId: order.id, amountCents: order.amountCents, currency: order.currency });
+  return json({ ok: true, orderId: order.id, amountCents: charge.amountCents, currency: charge.currency });
 };

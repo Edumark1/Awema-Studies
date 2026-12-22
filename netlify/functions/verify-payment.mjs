@@ -22,8 +22,8 @@ export default async (req) => {
     const valid =
       body.status === true && t &&
       t.status === "success" &&
-      Number(t.amount) === order.amountCents &&
-      String(t.currency).toUpperCase() === order.currency &&
+      Number(t.amount) === (order.chargeAmountCents ?? order.amountCents) &&
+      String(t.currency).toUpperCase() === (order.chargeCurrency ?? order.currency) &&
       t.metadata && t.metadata.orderId === order.id;
 
     if (!valid) return json({ ok: false });

@@ -16,13 +16,15 @@
 1. Create a Paystack account (Kenya) and open Settings > API Keys & Webhooks.
 2. Copy the **Public key** (`pk_test_...` for testing, `pk_live_...` for real money) into `CONFIG.paystackPublicKey`.
 3. Add the **Secret key** to Netlify as the environment variable `PAYSTACK_SECRET_KEY`. Never place it in any file.
-4. Confirm that USD is enabled on the account (Settings > Preferences), and that settlement goes to your M-Pesa or bank account.
+4. If the account cannot charge USD, set `CARD_CURRENCY` and `USD_TO_KES` (below) to charge cards in Kenyan shillings. Otherwise confirm that USD is enabled (Settings > Preferences). Also confirm that settlement goes to your M-Pesa or bank account.
 5. Test with Paystack's test cards before switching to live keys.
 
 ## 2. Environment variables (Netlify > Site configuration > Environment variables)
 | Name | Purpose |
 |---|---|
 | `PAYSTACK_SECRET_KEY` | Verifies card payments on the server |
+| `CARD_CURRENCY` | Optional. `KES` charges cards in Kenyan shillings; the site still shows USD |
+| `USD_TO_KES` | Needed with `CARD_CURRENCY=KES`. KES per 1 USD, as a plain number from 50 to 500. Update it as the rate changes, then redeploy. If it is missing or invalid, cards are charged in USD |
 | `ADMIN_PASSWORD` | Password for `/admin.html`. Use at least 10 characters; a long passphrase is best |
 | `RESEND_API_KEY` | Sends the new-order emails (free account at resend.com) |
 | `NOTIFY_EMAIL` | The address that receives the notifications |
