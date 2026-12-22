@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms &amp; Conditions | Awema Studies Help</title>
+<style>
+  :root{--blue:#1f5fbf;--blue-dark:#164a96;--blue-soft:#eaf1fc;--ink:#1b2430;--muted:#5b6675;--line:#dde4ee;--radius:14px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:var(--blue)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:700;font-size:1.1rem;color:var(--blue);text-decoration:none}
+  nav{display:flex;align-items:center;gap:18px}
+  nav a{text-decoration:none;color:var(--ink);font-size:.95rem}
+  nav a:hover{color:var(--blue)}
+  nav a.cta{background:var(--blue);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600}
+  nav a.cta:hover{background:var(--blue-dark);color:#fff}
+  .hero{background:var(--blue-soft);padding:72px 0 64px}
+  .hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:0 0 14px;max-width:17em}
+  .hero p{font-size:1.1rem;color:var(--muted);max-width:38em;margin:0 0 26px}
+  .btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn:hover{background:var(--blue-dark)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);margin-left:10px}
+  .btn.ghost:hover{background:var(--blue-soft)}
+  section{padding:56px 0}
+  h2{font-size:1.7rem;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 28px}
+  .featured{background:var(--blue-soft);border-radius:var(--radius);padding:26px;margin-bottom:34px}
+  .featured h3{margin:0 0 4px;color:var(--blue-dark);font-size:1.3rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;display:flex;flex-direction:column}
+  .card h4{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .meta{list-style:none;padding:0;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+  .meta li{padding:2px 0}
+  .meta b{color:var(--ink);font-weight:600}
+  .price{font-weight:700;color:var(--blue-dark);margin-top:auto;margin-bottom:10px}
+  .card .btn{padding:10px 16px;font-size:.92rem;text-align:center}
+  .cat{margin-top:44px}
+  .cat h3{font-size:1.3rem;margin:0 0 4px}
+  .cat .from{color:var(--blue-dark);font-weight:600;font-size:.95rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue-soft)}
+  .note{background:#fff8e6;border:1px solid #f1dc9c;border-radius:10px;padding:12px 16px;font-size:.9rem;margin-top:30px}
+  #order{background:#f7f9fc}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:680px;position:relative}
+  label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .total{background:var(--blue-soft);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:.95rem}
+  .total b{font-size:1.15rem;color:var(--blue-dark)}
+  .pay{display:grid;gap:10px;margin-top:6px}
+  .pay label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+  .pay input,.terms input{width:auto;margin-top:5px}
+  .pay small{display:block;color:var(--muted);font-weight:400}
+  .pay label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+  .terms{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:18px}
+  #payinfo{display:none;background:var(--blue-soft);border-radius:10px;padding:14px;font-size:.92rem;margin-top:12px}
+  #msg{margin-top:14px;font-weight:600}
+  .secure{font-size:.82rem;color:var(--muted);margin-top:12px}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .contact .card{align-items:flex-start}
+  .legal{background:#f7f9fc;border-top:1px solid var(--line)}
+  .legal h3{font-size:1.1rem;margin:26px 0 6px;color:var(--blue-dark)}
+  .legal p,.legal li{font-size:.93rem;color:#2c3745;margin:6px 0}
+  .legal ul{padding-left:20px;margin:6px 0}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
+  @media (max-width:640px){
+    nav a:not(.cta){display:none}
+    .hero{padding:48px 0}
+    .btn.ghost{margin:10px 0 0}
+    .row{grid-template-columns:1fr}
+  }
+
+  .legal{background:#fff;border:0}
+  .legal section{padding:0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="index.html">📚 Awema Studies Help</a>
+<nav><a class="cta" href="index.html#order">Place an Order</a></nav></div></header>
+<main><section class="legal" id="terms">
+    <div class="wrap">
+      <h2>Terms &amp; Conditions</h2>
+      <p class="sub">Last updated: December 21, 2026. By placing an order, the client agrees to these Terms.</p>
+
+      <h3>1. Definitions</h3>
+      <p>"Service Provider" means Awema Studies Help. "Client" means any person who places an order. "Services" means the support services listed on this website. "Support Team" means the personnel designated by the Service Provider to handle enquiries, orders and refund requests.</p>
+
+      <h3>2. Scope of Services</h3>
+      <p>The Services consist of tutoring, coaching, editing, proofreading, review, planning and administrative assistance. The Services are intended to support the Client's own learning and work. The Service Provider does not guarantee any particular grade, examination result, job offer, insurance outcome or administrative decision.</p>
+
+      <h3>3. Academic Integrity</h3>
+      <ul>
+        <li>The Client remains solely responsible for compliance with the rules of the Client's school, college, university, employer or other institution.</li>
+        <li>The Service Provider does not write graded work on behalf of the Client, take examinations or quizzes, or complete assessments in the Client's name.</li>
+        <li>The Service Provider does not modify text for the purpose of evading AI-detection or plagiarism-detection software, and does not guarantee any similarity or detection score.</li>
+        <li>The Proofreading &amp; Grammar Review service is limited to corrections of grammar, spelling, punctuation, clarity and formatting. The Originality &amp; Citation Review service is limited to identifying passages that require attribution, correcting citations and providing guidance on paraphrasing in the Client's own words.</li>
+        <li>The Service Provider may decline or cancel any order that appears to conflict with this clause, in which case a full refund of any amount paid will be issued.</li>
+      </ul>
+
+      <h3>4. Orders and Acceptance</h3>
+      <p>An order is a request for Services and is accepted only when confirmed by the Support Team. The Client must provide accurate and complete instructions. The Service Provider may request clarification, and the delivery timeline begins once all required materials have been received.</p>
+
+      <h3>5. Pricing and Payment</h3>
+      <ul>
+        <li>Listed prices are starting rates in United States Dollars (USD). The estimated total shown on the order form is calculated from the quantity selected. The Support Team may adjust the final price after reviewing the instructions, and any adjustment will be communicated to the Client before work commences.</li>
+        <li><b>Card payments</b> are processed by Paystack. The Service Provider does not receive or store card details.</li>
+        <li><b>Remitly or WorldRemit transfers</b> must be sent to the M-Pesa number stated on the order form. Work commences once the transfer has been received and confirmed. Transfer fees and exchange-rate differences are borne by the Client.</li>
+        <li><b>Pay after delivery</b> orders are invoiced upon delivery, and payment is due within seven (7) days of the invoice date. The Service Provider may require a deposit for larger orders and may decline further orders where an invoice remains unpaid.</li>
+      </ul>
+
+      <h3>6. Delivery</h3>
+      <p>Turnaround times are estimates and depend on the timely receipt of complete materials and instructions. The Service Provider will notify the Client of any anticipated delay. Delivery is made by email, WhatsApp or another channel agreed with the Client.</p>
+
+      <h3>7. Client Responsibilities</h3>
+      <ul>
+        <li>Providing accurate information, complete instructions and any required files.</li>
+        <li>Not sharing passwords, full card numbers or government identification numbers with the Service Provider.</li>
+        <li>Holding the right to share any materials supplied.</li>
+        <li>Being available to respond to clarification requests and to attend scheduled sessions on time.</li>
+      </ul>
+
+      <h3>8. Revisions</h3>
+      <p>The Client may request reasonable revisions within seven (7) days of delivery where the delivered work does not conform to the written instructions. New requirements that were not part of the original instructions are treated as a new order and may be charged separately.</p>
+
+      <h3>9. Cancellations</h3>
+      <p>An order may be cancelled by the Client before work has commenced, in which case a full refund will be issued. Once work has commenced, cancellation is treated under the Refund Policy below.</p>
+
+      <h3>10. Refund Policy</h3>
+      <p>Refunds are issued only after the Client's request has been reviewed and confirmed by the Support Team, and only where the issue raised is found to be valid.</p>
+      <p><b>Circumstances in which a refund may be granted:</b></p>
+      <ul>
+        <li><b>Duplicate or incorrect charge:</b> the Client was charged more than once for the same order, or charged an amount different from the confirmed price.</li>
+        <li><b>Payment without an accepted order:</b> payment was received but the order could not be accepted, or no service was commenced.</li>
+        <li><b>Non-delivery:</b> the Services were not delivered within the agreed deadline plus a grace period of forty-eight (48) hours, and the delay was not caused by the Client's late or incomplete materials.</li>
+        <li><b>Material non-conformity:</b> the delivered work materially departs from the agreed written instructions, and the issue remains unresolved after the Client has allowed one reasonable revision.</li>
+        <li><b>Missed session:</b> a scheduled tutoring, coaching or check-in session was not held because of the Service Provider's absence or technical failure, and no suitable replacement time could be agreed.</li>
+        <li><b>Cancellation by the Service Provider:</b> the Service Provider declined or cancelled the order, including under clause 3.</li>
+        <li><b>Documented technical fault:</b> a verified fault in the website or payment process prevented the Client from receiving the Services.</li>
+      </ul>
+      <p><b>Circumstances in which a refund will not normally be granted:</b></p>
+      <ul>
+        <li>The Client changed their mind after work had commenced or was delivered.</li>
+        <li>Dissatisfaction with a grade, score, interview result or any other outcome outside the Service Provider's control.</li>
+        <li>Delays or errors caused by incomplete, late or inaccurate information or materials supplied by the Client.</li>
+        <li>A session that took place, or a Client who failed to attend a scheduled session without at least two (2) hours' notice.</li>
+        <li>Instructions that were changed after work had commenced, or revision requests that go beyond the original instructions.</li>
+        <li>Work that has been submitted or otherwise used by the Client without first raising an issue.</li>
+      </ul>
+      <p><b>Procedure:</b> A refund request must be sent to the Support Team by email or WhatsApp, quoting the order number and describing the issue, within seven (7) days of delivery or of the missed deadline. The Support Team will acknowledge the request and aim to give a decision within five (5) business days. Additional information or evidence, such as screenshots or payment receipts, may be requested. Where a refund is approved, it will be paid to the original payment method, or, for transfers, to an account nominated by the Client, within ten (10) business days. Partial refunds may be granted where Services were partly delivered. Third-party transfer fees, currency-conversion costs and payment-processor charges that are not returned to the Service Provider may be deducted where applicable.</p>
+
+      <h3>11. Privacy and Confidentiality</h3>
+      <p>Personal data supplied by the Client, such as name, email address, telephone number and order instructions, is used only to fulfil orders, communicate with the Client, process payments, prevent fraud and meet legal obligations, and is handled in accordance with applicable data-protection law, including the Data Protection Act, 2019 of Kenya. Client materials are treated as confidential and are not disclosed to third parties except to payment, hosting and communication providers necessary to operate the Services, or where required by law. Aggregate, non-identifying usage statistics such as page views and button clicks are collected to improve the website.</p>
+
+      <h3>12. Intellectual Property</h3>
+      <p>The Client retains ownership of all materials supplied. Work delivered to the Client is for the Client's personal educational or professional use. The Service Provider retains ownership of its templates, methods and website content.</p>
+
+      <h3>13. Limitation of Liability</h3>
+      <p>To the fullest extent permitted by law, the Service Provider is not liable for indirect or consequential loss, including academic penalties, lost opportunities or lost income. The total liability of the Service Provider in respect of any order shall not exceed the amount paid by the Client for that order.</p>
+
+      <h3>14. Wellness Services</h3>
+      <p>Coaching services are not medical, psychological or therapeutic treatment. Any person in crisis or in need of clinical care should contact a licensed professional or local emergency services.</p>
+
+      <h3>15. Changes to these Terms</h3>
+      <p>The Service Provider may update these Terms from time to time. The version published on this website at the time an order is placed applies to that order.</p>
+
+      <h3>16. Governing Law and Contact</h3>
+      <p>These Terms are governed by the laws of the Republic of Kenya. Questions, complaints and refund requests may be directed to the Support Team using the contact channels shown in the Contact section of this website.</p>
+    </div>
+  </section></main>
+<footer><div class="wrap">© <span id="yr"></span> Awema Studies Help. <a href="index.html">Back to the website</a></div></footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body></html>

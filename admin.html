@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Awema Studies Help</title>
+<style>
+  :root{--blue:#1f5fbf;--soft:#eaf1fc;--ink:#1b2430;--muted:#5b6675;--line:#dde4ee}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f7f9fc}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px}
+  h1{font-size:1.4rem;margin:0}
+  h2{font-size:1.1rem;margin:28px 0 10px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  button,select,input{font:inherit}
+  button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
+  button.light{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  input,select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  #login{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  #login input{width:100%;margin:12px 0}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tile span{display:block;color:var(--muted);font-size:.82rem}
+  .tile b{font-size:1.5rem}
+  .scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);white-space:nowrap}
+  tr.fresh td{background:#fffbe8}
+  .instr{white-space:pre-wrap;max-width:340px;max-height:120px;overflow:auto}
+  .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.78rem;background:var(--soft)}
+  .tag.paid{background:#dff5e7}.tag.refunded{background:#fde4e1}
+  .muted{color:var(--muted);font-size:.85rem}
+  #err{color:#b3261e;font-weight:600;margin-top:8px}
+  label.chk{display:flex;gap:6px;align-items:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>Admin sign-in</h1>
+  <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+  <button id="go" style="width:100%">Sign in</button>
+  <div id="err"></div>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+  <div class="top">
+    <h1>📚 Awema Studies Help Orders</h1>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="muted" id="updated"></span>
+      <label class="chk"><input type="checkbox" id="showAbandoned"> Show unpaid card attempts</label>
+      <button class="light" id="refresh">Refresh</button>
+      <button class="light" id="out">Sign out</button>
+    </div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Orders</h2>
+  <div class="scroll"><table id="orders"></table></div>
+
+  <h2>Clicks and visits (last 7 days, East Africa Time)</h2>
+  <div class="scroll"><table id="daily"></table></div>
+
+  <h2>All-time totals</h2>
+  <div class="scroll"><table id="totals"></table></div>
+</div>
+
+<script>
+const API = "/.netlify/functions/admin-data";
+const $ = (id) => document.getElementById(id);
+let pw = sessionStorage.getItem("adm") || "", data = null, seen = new Set(JSON.parse(sessionStorage.getItem("seen") || "[]"));
+
+/* All text from clients is inserted with textContent, never innerHTML. */
+function el(tag, text, cls){ const e = document.createElement(tag); if(text !== undefined) e.textContent = text; if(cls) e.className = cls; return e; }
+function cell(tr, content, cls){ const td = el("td"); if(content instanceof Node) td.appendChild(content); else td.textContent = content; if(cls) td.className = cls; tr.appendChild(td); return td; }
+
+async function call(opts){
+  const r = await fetch(API, {...opts, headers:{"Content-Type":"application/json","x-admin-password":pw}});
+  if(r.status === 401) throw new Error("401");
+  return r.json();
+}
+async function load(){
+  try{
+    data = await call({method:"GET"});
+    $("login").style.display = "none"; $("app").style.display = "block";
+    sessionStorage.setItem("adm", pw);
+    render();
+  }catch(e){
+    if(e.message === "401"){ sessionStorage.removeItem("adm"); $("app").style.display = "none"; $("login").style.display = "block"; $("err").textContent = pw ? "Incorrect password." : ""; pw = ""; }
+    else $("err").textContent = "Could not load data.";
+  }
+}
+function fmt(iso){ return new Date(iso).toLocaleString("en-GB",{timeZone:"Africa/Nairobi",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}); }
+
+function render(){
+  const show = $("showAbandoned").checked;
+  const all = data.orders;
+  const list = all.filter(o => show || !(o.method === "card" && o.payment === "unpaid"));
+  const fresh = list.filter(o => o.status === "new" && !seen.has(o.id));
+  document.title = (fresh.length ? `(${fresh.length}) ` : "") + "Admin | Awema Studies Help";
+
+  const paid = all.filter(o => o.payment === "paid").reduce((a,o) => a + o.amountCents, 0);
+  const t = data.stats.totals || {};
+  const sumPrefix = (p) => Object.entries(t).filter(([k]) => k === p || k.startsWith(p + ":")).reduce((a,[,v]) => a + v, 0);
+  const tiles = [["Orders (excl. abandoned)", list.length],["New / unactioned", list.filter(o=>o.status==="new").length],["Paid revenue (USD)", "$" + (paid/100).toFixed(2)],
+    ["Page views", t.pageview || 0],["Order button clicks", sumPrefix("service_order") + (t.nav_order||0) + (t.hero_order||0)],["WhatsApp clicks", t.whatsapp_click || 0],["Chats started", t.chat_started || 0]];
+  $("tiles").replaceChildren(...tiles.map(([k,v]) => { const d = el("div",undefined,"tile"); d.append(el("span",k), el("b",String(v))); return d; }));
+
+  const tb = $("orders"); tb.replaceChildren();
+  const head = el("tr"); ["Order","Received (EAT)","Client","Service","Qty","Total","Method","Payment","Progress","Deadline","Instructions"].forEach(h => head.appendChild(el("th",h))); tb.appendChild(head);
+  if(!list.length){ const tr = el("tr"); const td = el("td","No orders yet."); td.colSpan = 11; tr.appendChild(td); tb.appendChild(tr); }
+  list.forEach(o => {
+    const tr = el("tr"); if(!seen.has(o.id) && o.status === "new") tr.className = "fresh";
+    cell(tr, o.id); cell(tr, fmt(o.createdAt));
+    const c = el("div"); c.append(el("b",o.name), el("br"), el("span",o.email,"muted"), el("br"), el("span",o.phone||"","muted")); cell(tr, c);
+    cell(tr, o.serviceTitle); cell(tr, `${o.qty} ${o.unit}`); cell(tr, `$${(o.amountCents/100).toFixed(2)}`); cell(tr, o.method);
+    const ps = el("select"); ["unpaid","paid","refunded"].forEach(v => { const op = el("option",v); op.value = v; if(o.payment===v) op.selected = true; ps.appendChild(op); });
+    ps.onchange = () => update(o.id, {payment: ps.value}); cell(tr, ps);
+    const ss = el("select"); [["new","New"],["in_progress","In progress"],["delivered","Delivered"],["cancelled","Cancelled"]].forEach(([v,l]) => { const op = el("option",l); op.value = v; if(o.status===v) op.selected = true; ss.appendChild(op); });
+    ss.onchange = () => update(o.id, {status: ss.value}); cell(tr, ss);
+    cell(tr, o.deadline || "-"); cell(tr, el("div", o.instructions, "instr"));
+    tb.appendChild(tr);
+  });
+
+  // daily table
+  const days = [...Array(7)].map((_,i) => new Date(Date.now() + 3*3600e3 - i*86400e3).toISOString().slice(0,10));
+  const cols = [["Page views","pageview"],["Order clicks","service_order|nav_order|hero_order"],["WhatsApp","whatsapp_click"],["Email","email_click"],["Chats started","chat_started"],["Orders submitted","form_submit"]];
+  const dn = $("daily"); dn.replaceChildren();
+  const h2 = el("tr"); h2.appendChild(el("th","Date")); cols.forEach(c => h2.appendChild(el("th",c[0]))); dn.appendChild(h2);
+  days.forEach(d => { const row = data.stats.daily?.[d] || {}; const tr = el("tr"); cell(tr,d);
+    cols.forEach(([,keys]) => cell(tr, String(Object.entries(row).filter(([k]) => keys.split("|").some(p => k === p || k.startsWith(p+":"))).reduce((a,[,v])=>a+v,0))));
+    dn.appendChild(tr); });
+
+  // totals
+  const tt = $("totals"); tt.replaceChildren();
+  const h3 = el("tr"); h3.append(el("th","Event"), el("th","Count")); tt.appendChild(h3);
+  Object.entries(t).sort((a,b) => b[1]-a[1]).forEach(([k,v]) => { const tr = el("tr"); cell(tr,k); cell(tr,String(v)); tt.appendChild(tr); });
+  $("updated").textContent = "Updated " + new Date().toLocaleTimeString("en-GB",{timeZone:"Africa/Nairobi"});
+}
+async function update(id, patch){
+  try{ const r = await call({method:"POST", body: JSON.stringify({action:"update", id, ...patch})}); if(r.ok){ seen.add(id); sessionStorage.setItem("seen", JSON.stringify([...seen])); load(); } }catch(e){ alert("Update failed."); }
+}
+$("go").onclick = () => { pw = $("pw").value; $("err").textContent = ""; load(); };
+$("pw").addEventListener("keydown", e => { if(e.key === "Enter") $("go").click(); });
+$("refresh").onclick = load;
+$("showAbandoned").onchange = render;
+$("out").onclick = () => { sessionStorage.clear(); location.reload(); };
+// Mark new orders as seen when the page has been open on them for a moment
+setInterval(() => { if(document.visibilityState === "visible" && $("app").style.display !== "none") load(); }, 30000);
+if(pw) load();
+</script>
+</body>
+</html>

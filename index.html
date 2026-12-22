@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awema Studies Help | Remote Support for Busy Students</title>
+<meta name="description" content="Evening and weekend academic support, life administration and career guidance for college students.">
+<style>
+  :root{--blue:#1f5fbf;--blue-dark:#164a96;--blue-soft:#eaf1fc;--ink:#1b2430;--muted:#5b6675;--line:#dde4ee;--radius:14px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:var(--blue)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:700;font-size:1.1rem;color:var(--blue);text-decoration:none}
+  nav{display:flex;align-items:center;gap:18px}
+  nav a{text-decoration:none;color:var(--ink);font-size:.95rem}
+  nav a:hover{color:var(--blue)}
+  nav a.cta{background:var(--blue);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600}
+  nav a.cta:hover{background:var(--blue-dark);color:#fff}
+  .hero{background:var(--blue-soft);padding:72px 0 64px}
+  .hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;margin:0 0 14px;max-width:17em}
+  .hero p{font-size:1.1rem;color:var(--muted);max-width:38em;margin:0 0 26px}
+  .btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn:hover{background:var(--blue-dark)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue);margin-left:10px}
+  .btn.ghost:hover{background:var(--blue-soft)}
+  section{padding:56px 0}
+  h2{font-size:1.7rem;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 28px}
+  .featured{background:var(--blue-soft);border-radius:var(--radius);padding:26px;margin-bottom:34px}
+  .featured h3{margin:0 0 4px;color:var(--blue-dark);font-size:1.3rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;display:flex;flex-direction:column}
+  .card h4{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .meta{list-style:none;padding:0;margin:0 0 14px;font-size:.85rem;color:var(--muted)}
+  .meta li{padding:2px 0}
+  .meta b{color:var(--ink);font-weight:600}
+  .price{font-weight:700;color:var(--blue-dark);margin-top:auto;margin-bottom:10px}
+  .card .btn{padding:10px 16px;font-size:.92rem;text-align:center}
+  .cat{margin-top:44px}
+  .cat h3{font-size:1.3rem;margin:0 0 4px}
+  .cat .from{color:var(--blue-dark);font-weight:600;font-size:.95rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue-soft)}
+  .note{background:#fff8e6;border:1px solid #f1dc9c;border-radius:10px;padding:12px 16px;font-size:.9rem;margin-top:30px}
+  #order{background:#f7f9fc}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:680px;position:relative}
+  label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
+  .hint{font-weight:400;color:var(--muted);font-size:.85rem}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .total{background:var(--blue-soft);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:.95rem}
+  .total b{font-size:1.15rem;color:var(--blue-dark)}
+  .pay{display:grid;gap:10px;margin-top:6px}
+  .pay label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+  .pay input,.terms input{width:auto;margin-top:5px}
+  .pay small{display:block;color:var(--muted);font-weight:400}
+  .pay label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+  .terms{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:18px}
+  #payinfo{display:none;background:var(--blue-soft);border-radius:10px;padding:14px;font-size:.92rem;margin-top:12px}
+  #msg{margin-top:14px;font-weight:600}
+  .secure{font-size:.82rem;color:var(--muted);margin-top:12px}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .contact .card{align-items:flex-start}
+  .legal{background:#f7f9fc;border-top:1px solid var(--line)}
+  .legal h3{font-size:1.1rem;margin:26px 0 6px;color:var(--blue-dark)}
+  .legal p,.legal li{font-size:.93rem;color:#2c3745;margin:6px 0}
+  .legal ul{padding-left:20px;margin:6px 0}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
+  @media (max-width:640px){
+    nav a:not(.cta){display:none}
+    .hero{padding:48px 0}
+    .btn.ghost{margin:10px 0 0}
+    .row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">📚 Awema Studies Help</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="terms.html" target="_blank" rel="noopener" data-track="terms_click">Terms</a>
+      <a class="cta" href="#order" data-track="nav_order">Place an Order</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Dependable remote support for students with demanding schedules.</h1>
+      <p>Academic assistance, life administration and career guidance are provided during evenings and weekends, enabling students to meet their studies, employment and family commitments.</p>
+      <a class="btn" href="#order" data-track="hero_order">Place an Order</a>
+      <a class="btn ghost" href="#services">View Services</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="sub">Listed prices are starting rates. The final price is confirmed by the support team before work commences.</p>
+      <div class="featured">
+        <h3 id="featTitle"></h3>
+        <p class="sub" id="featBlurb" style="margin-bottom:18px"></p>
+        <div class="grid" id="featuredGrid"></div>
+      </div>
+      <div id="catalog"></div>
+      <div class="note">
+        <b>Academic integrity:</b> Awema Studies Help provides coaching, editing, explanation and organization. It does not produce graded work on behalf of students, sit examinations, or assist in circumventing academic integrity policies or originality-checking systems.
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2>Place an Order</h2>
+      <p class="sub">Select a service, provide the specific instructions and choose a payment method.</p>
+
+      <form id="orderForm" novalidate>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <div><label for="name">Full name</label><input id="name" name="name" required autocomplete="name" maxlength="100"></div>
+          <div><label for="email">Email address</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="200"></div>
+        </div>
+        <label for="phone">WhatsApp or phone number <span class="hint">(optional)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+
+        <label for="service">Service</label>
+        <select id="service" name="service" required><option value="">Loading services...</option></select>
+
+        <div class="row">
+          <div><label for="qty" id="qtyLabel">Quantity</label><input id="qty" name="qty" type="number" min="1" max="200" step="1" value="1" required></div>
+          <div><label for="deadline">Deadline <span class="hint">(optional)</span></label><input id="deadline" name="deadline" type="date"></div>
+        </div>
+
+        <label for="instructions">Specific instructions</label>
+        <textarea id="instructions" name="instructions" rows="6" required minlength="10" maxlength="3000"
+          placeholder="Please describe the task, course and level, required format or style guide, word or page count, and any other requirements."></textarea>
+        <span class="hint">Files may be shared by email or WhatsApp after the order has been placed. Please quote the order number.</span>
+
+        <div class="total" id="total">Select a service to see the estimated total.</div>
+
+        <label style="margin-top:20px">Payment method</label>
+        <div class="pay">
+          <label><input type="radio" name="method" value="card" checked>
+            <span>Card payment <small>Visa, Mastercard and other cards. Processed securely by Paystack.</small></span></label>
+          <label><input type="radio" name="method" value="transfer">
+            <span>Remitly or WorldRemit <small>Funds are sent to the M-Pesa number shown below.</small></span></label>
+          <label><input type="radio" name="method" value="later">
+            <span>Pay after delivery <small>An invoice is issued once the work has been delivered.</small></span></label>
+        </div>
+        <div id="payinfo"></div>
+
+        <label class="terms"><input type="checkbox" name="terms" required>
+          <span>The <a href="terms.html" target="_blank" rel="noopener" data-track="terms_click">Terms &amp; Conditions</a> have been read and are accepted.</span></label>
+
+        <p style="margin-top:20px"><button class="btn" type="submit" id="submitBtn">Submit Order</button></p>
+        <div id="msg" role="status" aria-live="polite"></div>
+        <p class="secure">🔒 Card details are entered only in Paystack's secure window and are never received or stored by this website.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Enquiries are welcome through any of the channels below.</p>
+      <div class="contact">
+        <div class="card"><h4>WhatsApp</h4><p>The fastest channel during evenings and weekends.</p>
+          <a class="btn" id="waLink" href="#" target="_blank" rel="noopener" data-track="whatsapp_click">Open WhatsApp</a></div>
+        <div class="card"><h4>Email</h4><p>Recommended for sending files and detailed enquiries.</p>
+          <a class="btn" id="mailLink" href="#" data-track="email_click">Send an Email</a></div>
+        <div class="card"><h4>Live chat</h4><p>Chat directly with the support team from this page.</p>
+          <button class="btn" type="button" id="chatBtn" data-track="chat_button">Open Live Chat</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Awema Studies Help. All prices are in USD. Support is available evenings and weekends, East Africa Time (UTC+3). <a href="terms.html" target="_blank" rel="noopener" data-track="terms_click">Terms &amp; Conditions</a></div>
+</footer>
+
+<!--CATALOG--><script type="application/json" id="catalog-data">{"currency":"USD","categories":[{"id":"writing","name":"Writing & Study Support","featured":true,"blurb":"Practical support for written work and course reading. The client's ideas remain the client's own.","items":[{"id":"breakdown","title":"Assignment & Reading Breakdown","desc":"Dense papers, long syllabi and multi-step prompts are converted into a plain-English checklist and study timeline.","price":5,"unit":"assignment","avail":"24-hour turnaround; evenings and weekends","req":"Assignment prompt, readings and due date."},{"id":"citation","title":"Citation & Formatting Audit","desc":"APA, MLA and Chicago formatting, reference lists and structural flow are reviewed without rewriting the client's ideas.","price":5,"unit":"paper","avail":"24-hour turnaround; evenings and weekends","req":"Draft as a .docx or Google Doc, and the required style guide."},{"id":"summaries","title":"Lecture & Note Summaries","desc":"Recorded classes and notes are condensed into key takeaways and flashcards.","price":5,"unit":"lecture","avail":"48-hour turnaround","req":"Recording or notes that the client is permitted to share."},{"id":"proofread","title":"Proofreading & Grammar Review","desc":"Completed assignments are corrected for grammar, spelling, punctuation and clarity, with the original meaning and arguments preserved.","price":5,"unit":"page","avail":"24 to 48-hour turnaround","req":"Completed assignment as a .docx or Google Doc, and any formatting requirements."},{"id":"originality","title":"Originality & Citation Review","desc":"Completed assignments are reviewed for passages that require attribution. Citations are corrected, and guidance is given on paraphrasing in the client's own words.","price":8,"unit":"page","avail":"48-hour turnaround","req":"Completed assignment and, where available, the institution's similarity report."}]},{"id":"academic","name":"Academic & Study Support","items":[{"id":"tutoring","title":"Night & Weekend Tutoring","desc":"Live video or chat tutoring in STEM, coding and business courses outside standard working hours.","price":8,"unit":"hour","avail":"Nights and weekends","req":"Syllabus or topic list in advance."},{"id":"exam","title":"Exam Preparation & Mock Test Sprint","desc":"A short, focused study session with a custom practice quiz built around an upcoming midterm or final.","price":8,"unit":"sprint","avail":"Nights and weekends","req":"Lecture notes or the examination scope."}]},{"id":"admin","name":"Time, Schedule & Life Admin","items":[{"id":"calendar","title":"Semester-to-Work Calendar Synchronization","desc":"Class deadlines, exam dates and work shifts are mapped onto one master calendar with study buffer blocks.","price":10,"unit":"setup","avail":"Nights and weekends","req":"Syllabi and the work schedule."},{"id":"benefits","title":"Bill, Insurance & Benefits Assistance","desc":"Health and auto insurance options are compared, due dates are tracked and paperwork is explained.","price":10,"unit":"task","avail":"Nights and weekends","req":"Only the details needed. Full card numbers and government ID numbers must never be sent."},{"id":"meals","title":"Meal Plan & Grocery List Planning","desc":"A weekly budget-friendly meal plan is prepared with a ready-to-order grocery list for quick meals between shifts.","price":10,"unit":"week","avail":"Delivered on Sunday evenings","req":"Budget, dietary needs and preferred store."},{"id":"errands","title":"Digital Errand & Form Assistance","desc":"Routine online tasks such as scheduling appointments, completing forms and drafting billing disputes are supported.","price":10,"unit":"task","avail":"Nights and weekends","req":"The client retains control of all logins and submits final forms personally."},{"id":"subs","title":"Subscription & Budget Audit","desc":"Bank statements are reviewed to identify forgotten subscriptions, and simple weekly spending caps are proposed.","price":10,"unit":"audit","avail":"48-hour turnaround","req":"Statements with account numbers concealed."}]},{"id":"career","name":"Career, Tech & Wellness","items":[{"id":"resume","title":"Resume, LinkedIn & Portfolio Review","desc":"Quick-turnaround reviews for students balancing work with internships or entry-level applications.","price":15,"unit":"review","avail":"48-hour turnaround","req":"Current resume and the target job posting."},{"id":"interview","title":"Asynchronous Mock Interview","desc":"Practice questions are answered in writing or by recording, followed by targeted feedback at a convenient time.","price":15,"unit":"round","avail":"Feedback within 48 hours","req":"The role being applied for."},{"id":"tech","title":"Tech & Software Troubleshooting","desc":"Remote assistance with laptop faults, learning-platform logins, coding environments and proctoring software.","price":15,"unit":"session","avail":"Nights and weekends","req":"Screenshots of the error and the device type."},{"id":"burnout","title":"Burnout & Sleep Reset Coaching","desc":"Short check-ins on wind-down routines, stress recovery and avoiding all-night study. This is coaching and not clinical therapy.","price":15,"unit":"session","avail":"Nights and weekends","req":"Clients needing clinical care will be referred to a licensed provider."}]},{"id":"creative","name":"Creative & New Service Ideas","items":[{"id":"triage","title":"Deadline Triage Session","desc":"All work due in the coming week is reviewed to decide where to aim for top marks and where a lower grade is acceptable.","price":10,"unit":"session","avail":"Nights and weekends","req":"List of deadlines and their grade weightings."},{"id":"audio","title":"Study Notes to Audio Briefings","desc":"Reading lists, study guides and notes are converted into short audio briefings for commutes and shift breaks.","price":10,"unit":"briefing","avail":"48-hour turnaround","req":"Notes or readings that the client has the right to use."},{"id":"group","title":"Group Project Coordination","desc":"Group assignments are divided into clear tasks, progress is tracked and status updates are drafted.","price":10,"unit":"week","avail":"Weekly, evenings","req":"Contact details of group members, with their consent."},{"id":"perks","title":"Employer Tuition & Benefits Review","desc":"Employer benefits are reviewed for tuition reimbursement, stipends and schedule accommodations.","price":10,"unit":"review","avail":"Nights and weekends","req":"Employee benefits handbook."},{"id":"reset","title":"Post-Shift Reset Check-In","desc":"A brief 15-minute check-in after a long shift to clear mental clutter and select one high-impact task for the evening.","price":10,"unit":"check-in","avail":"Evenings","req":"None."}]}]}</script><!--/CATALOG-->
+<script>
+/* ===== SETTINGS: edit these values ===== */
+const CONFIG = {
+  whatsapp: "254798069067",                 // 0798069067 in international format
+  email: "awemastudy@gmail.com",            // support email shown to clients
+  paystackPublicKey: "pk_test_788c3fad8e7801559bdc9774f20c0f6733c392e9", // PUBLIC key only. Replace with the pk_live_ key when going live.
+  mpesaNumber: "0798069067",
+  mpesaName: "Awema Beautech",
+  tawk: { propertyId: "6b29368a946609442e07c650", widgetId: "1kacfq44j" },
+  api: "/.netlify/functions/"
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== Click and page-view tracking (counts only, no personal data) ===== */
+function track(event){
+  try{
+    const body = JSON.stringify({event});
+    const url = CONFIG.api + "track";
+    if(navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body],{type:"application/json"}));
+    else fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true});
+  }catch(e){}
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-track]"); if(t) track(t.dataset.track);
+  const p = e.target.closest("[data-pick]"); if(p) { $("service").value = p.dataset.pick; updateTotal(); }
+});
+track("pageview");
+
+/* ===== Tawk.to live chat ===== */
+function loadTawk(){
+  const t = CONFIG.tawk;
+  if(!/^[A-Za-z0-9]+$/.test(t.propertyId) || !/^[A-Za-z0-9]+$/.test(t.widgetId) || t.propertyId==="REPLACE_ME") return;
+  window.Tawk_API = window.Tawk_API || {};
+  window.Tawk_LoadStart = new Date();
+  Tawk_API.onChatStarted = () => track("chat_started");
+  Tawk_API.onChatMaximized = () => track("chat_opened");
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://embed.tawk.to/" + t.propertyId + "/" + t.widgetId;
+  s.charset = "UTF-8"; s.setAttribute("crossorigin","*");
+  document.head.appendChild(s);
+}
+loadTawk();
+$("chatBtn").addEventListener("click", () => {
+  if(window.Tawk_API && Tawk_API.maximize) Tawk_API.maximize();
+  else alert("Live chat is not available at the moment. Please use WhatsApp or email.");
+});
+
+/* ===== Contact links ===== */
+$("yr").textContent = new Date().getFullYear();
+$("waLink").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Good day. An enquiry is being made regarding the services offered.");
+$("mailLink").href = "mailto:" + CONFIG.email;
+
+/* ===== Services (loaded from catalog.json) ===== */
+let ITEMS = {}, CURRENCY = "USD";
+const price = (s) => "From $" + s.price + " / " + s.unit;
+function card(s){
+  return `<article class="card"><h4>${esc(s.title)}</h4><p>${esc(s.desc)}</p>
+    <ul class="meta"><li><b>Availability:</b> ${esc(s.avail)}</li><li><b>Requirements:</b> ${esc(s.req)}</li></ul>
+    <div class="price">${esc(price(s))}</div>
+    <a class="btn" href="#order" data-pick="${esc(s.id)}" data-track="service_order:${esc(s.id)}">Order This Service</a></article>`;
+}
+async function loadCatalog(){
+  try{
+    const inline = document.getElementById("catalog-data");
+    // The catalog is embedded in the page so services show even without a server. catalog.json is only a fallback.
+    const cat = inline ? JSON.parse(inline.textContent) : await (await fetch("catalog.json")).json();
+    CURRENCY = cat.currency;
+    const feat = cat.categories.find(c => c.featured);
+    $("featTitle").textContent = feat.name + " (from $" + Math.min(...feat.items.map(i=>i.price)) + ")";
+    $("featBlurb").textContent = feat.blurb;
+    $("featuredGrid").innerHTML = feat.items.map(card).join("");
+    $("catalog").innerHTML = cat.categories.filter(c => !c.featured).map(c =>
+      `<div class="cat"><h3>${esc(c.name)}</h3><p class="from">From $${Math.min(...c.items.map(i=>i.price))}</p><div class="grid">${c.items.map(card).join("")}</div></div>`).join("");
+    $("service").innerHTML = `<option value="">Select a service...</option>` + cat.categories.map(c =>
+      `<optgroup label="${esc(c.name)}">${c.items.map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("")}</optgroup>`).join("");
+    cat.categories.forEach(c => c.items.forEach(s => ITEMS[s.id] = s));
+  }catch(e){
+    console.error(e); $("catalog").textContent = "Services could not be loaded. Please contact support through WhatsApp or email.";
+  }
+}
+loadCatalog();
+
+/* ===== Order form ===== */
+const form = $("orderForm"), msg = $("msg"), info = $("payinfo");
+function updateTotal(){
+  const s = ITEMS[$("service").value], q = parseInt($("qty").value, 10);
+  $("qtyLabel").textContent = s ? `Quantity (${s.unit}s)` : "Quantity";
+  if(!s || !(q >= 1)){ $("total").textContent = "Select a service to see the estimated total."; return; }
+  $("total").innerHTML = `Estimated total: <b>$${(s.price * q).toFixed(2)} ${CURRENCY}</b> (${q} × $${s.price}). The final price is confirmed by the support team before work commences.`;
+}
+$("service").addEventListener("change", updateTotal);
+$("qty").addEventListener("input", updateTotal);
+
+function showInfo(){
+  const m = form.method.value;
+  info.style.display = m === "card" ? "none" : "block";
+  if(m === "transfer") info.innerHTML = `Please send the total from <b>Remitly</b> or <b>WorldRemit</b> to M-Pesa number <b>${esc(CONFIG.mpesaNumber)}</b> (account name: ${esc(CONFIG.mpesaName)}). After submitting the order, the transfer reference should be sent to the support team quoting the order number. Work commences once the transfer is confirmed.`;
+  if(m === "later") info.textContent = "No payment is required now. An invoice is issued after delivery and is payable within seven (7) days. A deposit may be requested for larger orders.";
+}
+form.addEventListener("change", showInfo); showInfo();
+
+const say = (t, ok) => { msg.textContent = t; msg.style.color = ok ? "#1a7f4b" : "#b3261e"; };
+const keyOk = () => /^pk_(test|live)_[A-Za-z0-9]{10,}$/.test(CONFIG.paystackPublicKey) && !CONFIG.paystackPublicKey.includes("REPLACE");
+const post = async (fn, data) => {
+  const r = await fetch(CONFIG.api + fn, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(data)});
+  let j = {}; try { j = await r.json(); } catch(e){}
+  return {status: r.status, ...j};
+};
+function loadPaystack(){
+  return new Promise((res, rej) => {
+    if(window.PaystackPop) return res();
+    const s = document.createElement("script"); s.src = "https://js.paystack.co/v1/inline.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+}
+function finish(orderId, method){
+  const next = method === "transfer"
+    ? "Please send the transfer as instructed and quote this order number to the support team."
+    : "The support team will contact the client shortly to confirm the order.";
+  say(`Order ${orderId} has been received. ${next}`, true);
+  form.reset(); showInfo(); updateTotal(); $("submitBtn").disabled = false;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); say("");
+  if(!form.checkValidity()){ form.reportValidity(); return; }
+  const d = Object.fromEntries(new FormData(form));
+  if(d.method === "card" && !keyOk()){
+    say("Card payment is temporarily unavailable. Please select another payment method or contact the support team.");
+    return;
+  }
+  const btn = $("submitBtn"); btn.disabled = true;
+  try{
+    const o = await post("create-order", {name:d.name, email:d.email, phone:d.phone, service:d.service, qty:Number(d.qty),
+      deadline:d.deadline, instructions:d.instructions, method:d.method, terms:d.terms === "on", website:d.website});
+    if(!o.ok) throw new Error(o.error || "The order could not be submitted. Please try again or contact support.");
+    track("form_submit:" + d.method);
+    if(d.method !== "card"){ finish(o.orderId, d.method); return; }
+
+    await loadPaystack();
+    const handler = PaystackPop.setup({
+      key: CONFIG.paystackPublicKey,
+      email: d.email,
+      amount: o.amountCents,           // minor units, calculated by the server
+      currency: o.currency,
+      ref: o.orderId + "-" + Date.now().toString(36),
+      metadata: { orderId: o.orderId },
+      callback: function(resp){
+        post("verify-payment", {orderId:o.orderId, reference:resp.reference}).then(v => {
+          if(v.ok){ track("payment_success"); finish(o.orderId, "card"); }
+          else { say(`The payment could not be confirmed automatically. If the card was charged, please contact the support team quoting order ${o.orderId}.`); btn.disabled = false; }
+        });
+      },
+      onClose: function(){ btn.disabled = false; say(`Payment was not completed. Order ${o.orderId} remains unpaid; the form may be submitted again.`); }
+    });
+    handler.openIframe();
+  }catch(err){
+    const offline = err instanceof TypeError;   // fetch could not reach the server
+    say(offline ? "The order server could not be reached. Please open the website from its published web address and try again, or place the order through WhatsApp." : (err.message || "Something went wrong. Please contact support."));
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "currency": "USD",
+  "categories": [
+    {
+      "id": "writing",
+      "name": "Writing & Study Support",
+      "featured": true,
+      "blurb": "Practical support for written work and course reading. The client's ideas remain the client's own.",
+      "items": [
+        {"id": "breakdown", "title": "Assignment & Reading Breakdown", "desc": "Dense papers, long syllabi and multi-step prompts are converted into a plain-English checklist and study timeline.", "price": 5, "unit": "assignment", "avail": "24-hour turnaround; evenings and weekends", "req": "Assignment prompt, readings and due date."},
+        {"id": "citation", "title": "Citation & Formatting Audit", "desc": "APA, MLA and Chicago formatting, reference lists and structural flow are reviewed without rewriting the client's ideas.", "price": 5, "unit": "paper", "avail": "24-hour turnaround; evenings and weekends", "req": "Draft as a .docx or Google Doc, and the required style guide."},
+        {"id": "summaries", "title": "Lecture & Note Summaries", "desc": "Recorded classes and notes are condensed into key takeaways and flashcards.", "price": 5, "unit": "lecture", "avail": "48-hour turnaround", "req": "Recording or notes that the client is permitted to share."},
+        {"id": "proofread", "title": "Proofreading & Grammar Review", "desc": "Completed assignments are corrected for grammar, spelling, punctuation and clarity, with the original meaning and arguments preserved.", "price": 5, "unit": "page", "avail": "24 to 48-hour turnaround", "req": "Completed assignment as a .docx or Google Doc, and any formatting requirements."},
+        {"id": "originality", "title": "Originality & Citation Review", "desc": "Completed assignments are reviewed for passages that require attribution. Citations are corrected, and guidance is given on paraphrasing in the client's own words.", "price": 8, "unit": "page", "avail": "48-hour turnaround", "req": "Completed assignment and, where available, the institution's similarity report."}
+      ]
+    },
+    {
+      "id": "academic",
+      "name": "Academic & Study Support",
+      "items": [
+        {"id": "tutoring", "title": "Night & Weekend Tutoring", "desc": "Live video or chat tutoring in STEM, coding and business courses outside standard working hours.", "price": 8, "unit": "hour", "avail": "Nights and weekends", "req": "Syllabus or topic list in advance."},
+        {"id": "exam", "title": "Exam Preparation & Mock Test Sprint", "desc": "A short, focused study session with a custom practice quiz built around an upcoming midterm or final.", "price": 8, "unit": "sprint", "avail": "Nights and weekends", "req": "Lecture notes or the examination scope."}
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Time, Schedule & Life Admin",
+      "items": [
+        {"id": "calendar", "title": "Semester-to-Work Calendar Synchronization", "desc": "Class deadlines, exam dates and work shifts are mapped onto one master calendar with study buffer blocks.", "price": 10, "unit": "setup", "avail": "Nights and weekends", "req": "Syllabi and the work schedule."},
+        {"id": "benefits", "title": "Bill, Insurance & Benefits Assistance", "desc": "Health and auto insurance options are compared, due dates are tracked and paperwork is explained.", "price": 10, "unit": "task", "avail": "Nights and weekends", "req": "Only the details needed. Full card numbers and government ID numbers must never be sent."},
+        {"id": "meals", "title": "Meal Plan & Grocery List Planning", "desc": "A weekly budget-friendly meal plan is prepared with a ready-to-order grocery list for quick meals between shifts.", "price": 10, "unit": "week", "avail": "Delivered on Sunday evenings", "req": "Budget, dietary needs and preferred store."},
+        {"id": "errands", "title": "Digital Errand & Form Assistance", "desc": "Routine online tasks such as scheduling appointments, completing forms and drafting billing disputes are supported.", "price": 10, "unit": "task", "avail": "Nights and weekends", "req": "The client retains control of all logins and submits final forms personally."},
+        {"id": "subs", "title": "Subscription & Budget Audit", "desc": "Bank statements are reviewed to identify forgotten subscriptions, and simple weekly spending caps are proposed.", "price": 10, "unit": "audit", "avail": "48-hour turnaround", "req": "Statements with account numbers concealed."}
+      ]
+    },
+    {
+      "id": "career",
+      "name": "Career, Tech & Wellness",
+      "items": [
+        {"id": "resume", "title": "Resume, LinkedIn & Portfolio Review", "desc": "Quick-turnaround reviews for students balancing work with internships or entry-level applications.", "price": 15, "unit": "review", "avail": "48-hour turnaround", "req": "Current resume and the target job posting."},
+        {"id": "interview", "title": "Asynchronous Mock Interview", "desc": "Practice questions are answered in writing or by recording, followed by targeted feedback at a convenient time.", "price": 15, "unit": "round", "avail": "Feedback within 48 hours", "req": "The role being applied for."},
+        {"id": "tech", "title": "Tech & Software Troubleshooting", "desc": "Remote assistance with laptop faults, learning-platform logins, coding environments and proctoring software.", "price": 15, "unit": "session", "avail": "Nights and weekends", "req": "Screenshots of the error and the device type."},
+        {"id": "burnout", "title": "Burnout & Sleep Reset Coaching", "desc": "Short check-ins on wind-down routines, stress recovery and avoiding all-night study. This is coaching and not clinical therapy.", "price": 15, "unit": "session", "avail": "Nights and weekends", "req": "Clients needing clinical care will be referred to a licensed provider."}
+      ]
+    },
+    {
+      "id": "creative",
+      "name": "Creative & New Service Ideas",
+      "items": [
+        {"id": "triage", "title": "Deadline Triage Session", "desc": "All work due in the coming week is reviewed to decide where to aim for top marks and where a lower grade is acceptable.", "price": 10, "unit": "session", "avail": "Nights and weekends", "req": "List of deadlines and their grade weightings."},
+        {"id": "audio", "title": "Study Notes to Audio Briefings", "desc": "Reading lists, study guides and notes are converted into short audio briefings for commutes and shift breaks.", "price": 10, "unit": "briefing", "avail": "48-hour turnaround", "req": "Notes or readings that the client has the right to use."},
+        {"id": "group", "title": "Group Project Coordination", "desc": "Group assignments are divided into clear tasks, progress is tracked and status updates are drafted.", "price": 10, "unit": "week", "avail": "Weekly, evenings", "req": "Contact details of group members, with their consent."},
+        {"id": "perks", "title": "Employer Tuition & Benefits Review", "desc": "Employer benefits are reviewed for tuition reimbursement, stipends and schedule accommodations.", "price": 10, "unit": "review", "avail": "Nights and weekends", "req": "Employee benefits handbook."},
+        {"id": "reset", "title": "Post-Shift Reset Check-In", "desc": "A brief 15-minute check-in after a long shift to clear mental clutter and select one high-impact task for the evening.", "price": 10, "unit": "check-in", "avail": "Evenings", "req": "None."}
+      ]
+    }
+  ]
+}
