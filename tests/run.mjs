@@ -53,5 +53,22 @@ assert.equal(d.orders.length, 2); assert.equal(d.stats.totals.pageview, 1);
 const u = await (await admin(post({action:"update",id,payment:"refunded",status:"cancelled"},H))).json();
 assert.equal(u.order.payment, "refunded");
 assert.equal((await admin(post({action:"update",id,status:"bogus"},H))).status, 400);
+// card charge in KES: USD price is kept on the order, Paystack must confirm the KES amount
+process.env.CARD_CURRENCY = "KES"; process.env.USD_TO_KES = "130.4";
+r = await (await create(post(base))).json();
+assert.equal(r.currency, "KES"); assert.equal(r.amountCents, 195600);
+const kes = await globalThis.__TEST_STORES__.orders.get(r.orderId);
+assert.equal(kes.amountCents, 1500); assert.equal(kes.currency, "USD");
+const pay = async (amount, currency) => {
+  paystack = {status:true,data:{status:"success",amount,currency,metadata:{orderId:r.orderId}}};
+  return (await (await verify(post({orderId:r.orderId,reference:"abc-12345"}))).json()).ok;
+};
+assert.equal(await pay(1500, "USD"), false);
+assert.equal(await pay(1500, "KES"), false);
+process.env.USD_TO_KES = "135"; // a later rate change must not affect an order already created
+assert.equal(await pay(195600, "KES"), true);
+// other payment methods stay in USD; an unusable rate falls back to USD
+r = await (await create(post({...base,method:"transfer"}))).json(); assert.equal(r.currency, "USD"); assert.equal(r.amountCents, 1500);
+process.env.USD_TO_KES = "abc"; r = await (await create(post(base))).json(); assert.equal(r.currency, "USD"); assert.equal(r.amountCents, 1500);
 process.env.ADMIN_PASSWORD = "short"; assert.equal((await admin(get({"x-admin-password":"short"}))).status, 401);
 console.log("ALL TESTS PASSED");
